@@ -1,0 +1,148 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Research Work - Heart Disease Prediction</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f5f5f5;
+      color: #333;
+    }
+
+    .navbar {
+      background-color: #8B0000;
+      overflow: hidden;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .navbar a {
+      color: white;
+      text-decoration: none;
+      padding: 10px 16px;
+      font-size: 17px;
+    }
+
+    .navbar a:hover {
+      background-color: #a80000;
+      border-radius: 4px;
+    }
+
+    .navbar-paragraph {
+      color: white;
+      font-size: 20px;
+      font-weight: bold;
+    }
+
+    .header {
+      
+      color: white;
+      padding: 50px 0;
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    .header h1 {
+        color: #8B0000;
+      font-size: 40px;
+      margin: 0;
+    }
+
+    .content {
+      padding: 40px 20px;
+      max-width: 900px;
+      margin: auto;
+    }
+
+    .pdf-list {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .pdf-item {
+      background-color: white;
+      border: 2px solid #8B0000;
+      border-radius: 8px;
+      padding: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .pdf-item h3 {
+      margin: 0;
+      color: #8B0000;
+    }
+
+    .pdf-item a {
+      background-color: #8B0000;
+      color: white;
+      padding: 10px 16px;
+      text-decoration: none;
+      border-radius: 5px;
+    }
+
+    .pdf-item a:hover {
+      background-color: #a80000;
+    }
+    .header p{
+        color: #8B0000;
+        font-size: 20px;}
+    .abstract{
+        border: 2px solid #8B0000;
+        border-radius: 8px;
+        margin: 20px 70px;
+        font-size: 20px;
+        color:rgb(9, 9, 9);
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="navbar">
+    <p class="navbar-paragraph">HEART DISEASE PREDICTION</p>
+    <div>
+        <a href="{% url 'homes' %}">Home</a>
+        <a href="{% url 'about' %}">About Us</a>
+        <a href="{% url 'research' %}">Research Work</a>
+        <a href="{% url 'feedback' %}">Feedback</a>
+    </div>
+  </div>
+
+  <div class="header">
+    <h1>Research Work</h1>
+    <p >Explore our latest findings and contributions</p>
+  </div>
+  <div class="abstract"> 
+        <p>Cardiovascular heart diseaseis one of the most fatal problems in the world and is a major cause of deaths globally,reaching around 17.9 million death severy year.  Timely prediction of heart  disease  is  critical  for  instant  response  to achieve favorable outcomes;therefore, it requires accurate diagnosis at the right time. Today, the healthcare field has a lot of data, but not much enough knowledge. Machine learning allows computer programs to learn from existing data, get better at doing tasks through experience without needing help from people, and then use what  they  have  learned  to  make smart choice</b>
+
+        <p> There are  many different  methods and tools in data mining and machine learning that can be used to get useful information from databases and to apply that information for better and more accurate diagnosis. In this research,we compared three machinelearning algorithms—Support  Vector  Machine,  Gradient  Boosting,  and  Rotation  Forest—to find out which one works best for predicting heart diseases on time. We looked at how accurate each method was,and both Rotation Forestand Gradient Boosting were the most accurate.</p>
+        
+  </div>
+
+  <div class="pdf-list">
+  <div class="pdf-item" style="margin: 0 70px;">
+    <h3>Heart Disease Prediction using Machine Learning</h3>
+    <a href="{% url 'download_paper' %}">
+    <button style="background-color: #8B0000; color: white; padding: 5px 10px; text-decoration: none; border-radius: 5px; border: none; cursor: pointer;">
+    Download PDF</button>
+
+</a>
+
+  </div>
+</div>
+
+  <div class="footer">
+    <p style="color: white; text-align: center; padding: 10px 0; margin: 0;">&copy; 2024 Heart Disease Prediction. All rights reserved.</p>
+  </div>
+
+</body>
+</html>

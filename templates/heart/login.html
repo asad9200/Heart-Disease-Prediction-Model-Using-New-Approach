@@ -1,0 +1,128 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Login Page</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+      background-image: url('https://thumbs.dreamstime.com/b/doctor-medical-background-24834402.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      height: 100vh;
+      color: #333;
+    }
+
+    .navbar {
+      background-color: rgba(139, 0, 0, 0.9);
+      padding: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .navbar a {
+      color: white;
+      text-decoration: none;
+      margin: 0 10px;
+      font-weight: bold;
+    }
+
+    .navbar-paragraph {
+      color: white;
+      font-size: 18px;
+      font-weight: bold;
+      margin: 0;
+    }
+
+    .login-container {
+      width: 90%;
+      max-width: 400px;
+      margin: 80px auto;
+      padding: 30px;
+      background-color: rgba(255, 255, 255, 0.95);
+      border-radius: 8px;
+      box-shadow: 0px 0px 12px rgba(0, 0, 0, 0.4);
+      text-align: center;
+    }
+
+    h1 {
+      color: #8B0000;
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      text-align: left;
+      margin-bottom: 5px;
+      font-weight: bold;
+    }
+
+    input[type="text"],
+    input[type="password"] {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 20px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      font-size: 15px;
+    }
+
+    input[type="submit"] {
+      background-color: #8B0000;
+      color: white;
+      border: none;
+      padding: 12px;
+      font-size: 16px;
+      border-radius: 4px;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    input[type="submit"]:hover {
+      background-color: #a80000;
+    }
+
+    a {
+      color: #8B0000;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="navbar">
+    <div>
+      <a href="{% url 'homes' %}">Home</a>
+      <a href="#">About</a>
+      <a href="#">Contact</a>
+    </div>
+    <a href="{% url 'login' %}" class="login-button">Login</a>
+    <p class="navbar-paragraph">HEART DISEASE PREDICTION</p>
+  </div>
+
+  <div class="login-container">
+    <h1>Login</h1>
+    <form method="post" action="{% url 'login' %}">
+      {% csrf_token %}
+      <label for="username">Username</label>
+      <input type="text" id="username" name="username" required>
+
+      <label for="password">Password</label>
+      <input type="password" id="password" name="password" required>
+
+      <input type="submit" value="Login">
+    </form>
+    <p>Don't have an account? <a href="{% url 'signup' %}">Register</a></p>
+  </div>
+</body>
+</html>

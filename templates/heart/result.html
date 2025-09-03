@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <title>Result</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f5f5f5;
+      color: #333;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .navbar {
+      background-color: #8B0000;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+    }
+
+    .navbar a {
+      color: white;
+      padding: 10px 16px;
+      text-decoration: none;
+      font-size: 17px;
+      margin-right: 10px;
+    }
+
+    .navbar a:hover {
+      background-color: #a80000;
+      border-radius: 4px;
+    }
+
+    .navbar-paragraph {
+      color: white;
+      font-size: 20px;
+      font-weight: bold;
+      margin-left: 20px;
+    }
+
+    .result-container {
+      background-color: #ffffff;
+      padding: 40px;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+      text-align: center;
+      max-width: 500px;
+      margin-top: 50px;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+      color: #8B0000;
+    }
+
+    .result-text {
+      font-size: 24px;
+      margin-top: 20px;
+      padding: 15px;
+      border-radius: 10px;
+      font-weight: bold;
+    }
+
+    .danger {
+      background-color: #ffebee;
+      color: #c62828;
+      border: 2px solid #c62828;
+    }
+
+    .safe {
+      background-color: #e8f5e9;
+      color: #2e7d32;
+      border: 2px solid #2e7d32;
+    }
+
+    .legend {
+      margin-top: 30px;
+      font-size: 16px;
+      color: #555;
+    }
+
+    .legend span {
+      display: block;
+      margin-top: 5px;
+    }
+
+    /* Footer Styling */
+    .footer {
+      background-color: #8B0000;
+      color: white;
+      padding: 20px 0;
+      text-align: center;
+      width: 100%;
+      margin-top: 30px;
+    }
+
+    .footer p {
+      font-size: 16px;
+      margin: 0;
+    }
+
+    .footer a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      margin: 0 10px;
+    }
+
+    .footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="navbar">
+    <p class="navbar-paragraph">HEART DISEASE PREDICTION</p>
+    <div>
+      <a href="{% url 'homes' %}">Home</a>
+      <a href="{% url 'about' %}">About Us</a>
+      <a href="{% url 'research' %}">Research Work</a>
+      <a href="{% url 'feedback' %}">Feedback</a>
+    </div>
+  </div>
+
+  <div class="result-container">
+    <h1>Result</h1>
+
+    <div class="result-text {% if ans == 0 %}danger{% else %}safe{% endif %}">
+      {% if ans == 0 %}
+        Patient have heart disease.
+      {% elif ans == 1 %}
+        Patient does not have heart disease.
+      {% else %}
+        Invalid result.
+      {% endif %}
+    </div>
+
+    <div class="legend">
+      
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <p>&copy; 2025 Heart Disease Prediction. All rights reserved.</p>
+    <p>For more information, visit <a href="{% url 'about' %}">Contact Us</p>
+  </div>
+
+</body>
+</html>

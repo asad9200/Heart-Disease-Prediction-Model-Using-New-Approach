@@ -1,0 +1,148 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>About Us - Heart Disease Prediction</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f5f5f5;
+    }
+
+    .navbar {
+      background-color: #8B0000;
+      overflow: hidden;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .navbar a {
+      color: white;
+      text-decoration: none;
+      padding: 10px 16px;
+      font-size: 17px;
+    }
+
+    .navbar a:hover {
+      background-color: #a80000;
+      border-radius: 4px;
+    }
+
+    .navbar-paragraph {
+      color: white;
+      font-size: 20px;
+      font-weight: bold;
+    }
+
+    .hero {
+      background: url("about.jpg") center center/cover no-repeat;
+      height: 300px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      text-align: center;
+      flex-direction: column;
+    }
+
+    .hero h1 {
+      font-size: 48px;
+      color: #8B0000;
+      margin: 0;
+    }
+
+    .hero p {
+      font-size: 18px;
+      margin-top: 10px;
+    }
+
+    .team-section {
+      padding: 50px 20px;
+      text-align: center;
+      
+    }
+
+    .team-section h2 {
+      color: #8B0000;
+      font-size: 36px;
+      margin-bottom: 20px;
+    }
+
+    .team-members {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 40px;
+      margin-top: 30px;
+    }
+
+    .member {
+      background-color: white;
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      width: 250px;
+      border: 1px solid #8B0000;
+    }
+
+    .member img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      border-radius: 50px;
+    }
+
+    .member h3 {
+      margin: 15px 0 5px;
+      font-size: 22px;
+      color: #333;
+    }
+
+    .member p {
+      
+      font-size: 18px;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="navbar">
+    <p class="navbar-paragraph">HEART DISEASE PREDICTION</p>
+    <div>
+        <a href="{% url 'homes' %}">Home</a>
+        <a href="{% url 'about' %}">About Us</a>
+        <a href="{% url 'research' %}">Research Work</a>
+        <a href="{% url 'feedback' %}">Feedback</a>
+    </div>
+  </div>
+
+  <div class="team-section">
+    <h2>Behind the Success</h2>
+    <div class="team-members">
+      <div class="member">
+        <img src="{% static 'images/asad.jpg' %}" alt="Person Name">
+
+        <h3>M Asad Ullah</h3>
+        <p>A passionate Full Stack Developer currently pursuing a BSCS at the University of Chitral, combines technical proficiency with a deep curiosity for innovation. With foundational knowledge in machine learning model training, I am committed to bridging the gap between software development and intelligent systems. Driven by a vision to contribute meaningfully to global progress, I strive to add flame to the ever-growing light of knowledge, aiming to make a lasting impact through technology and learning.</p>
+      </div>
+      <div class="member">
+        <img src="{% static 'images/aftabb.png' %}" alt="Person Name">
+        <h3>Aftab Ullah</h3>
+        <p>A dedicated Front-End Developer with foundational knowledge in Machine Learning and a strong command of C++ and backend development, particularly in database integration. Known for his ability to identify gaps and craft effective solutions, and bring a problem-solving mindset to every project he undertakes. With a well-rounded skill set that bridges both the visual and logical aspects of software development, Aftab is on a mission to simplify technology and create user-friendly solutions that bring ease and convenience to people's lives.</p>
+      </div>
+      <div class="member">
+        <img src="{% static 'images/Malak sir.jpg' %}" alt="Person Name">
+        <h3>Prof Malak Roman</h3>
+        <p>Prof. Malak Roman, the guiding force behind this project, served as both a mentor and supervisor whose unwavering support made the successful completion of this work possible without any hurdles. As a distinguished professor at the University of Chitral, he possesses deep expertise in research and a passion for creating an environment that fosters ease in learning and discovery. His dedication to mentoring and his insightful guidance not only strengthened the foundation of this project but also inspired the team to pursue excellence with confidence and clarity.</p>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

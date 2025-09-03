@@ -1,0 +1,204 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Heart Disease Prediction</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background-color: #f0f0f0;
+        
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        height: auto;
+        margin: 0;
+        padding: 0;
+      }
+
+      form {
+        width: 90%;
+        max-width: 550px;
+        margin: 60px auto;
+        background-color: rgba(255, 255, 255, 0.95);
+        border-radius: 8px;
+        padding: 30px;
+        box-shadow: 0 0 12px rgba(0, 0, 0, 0.4);
+      }
+
+      h2 {
+        text-align: center;
+        color: #8B0000;
+        margin-bottom: 25px;
+      }
+
+      label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: bold;
+        color: #333;
+      }
+
+      input[type="number"], select {
+        width: 100%;
+        padding: 10px;
+        margin-bottom: 18px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        font-size: 15px;
+        box-sizing: border-box;
+      }
+
+      input[type="submit"] {
+        background-color: #8B0000;
+        color: #fff;
+        padding: 12px 20px;
+        border: none;
+        border-radius: 4px;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+        width: 100%;
+      }
+
+      input[type="submit"]:hover {
+        background-color: #a80000;
+      }
+      body {
+        margin: 0;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background-color: #f5f5f5;
+        color: #333;
+      }
+  
+      .navbar {
+        background-color: #8B0000;
+        overflow: hidden;
+        padding: 14px 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+  
+      .navbar a {
+        float: left;
+        color: white;
+        text-align: right;
+        padding: 10px 16px;
+        text-decoration: none;
+        font-size: 17px;
+        margin-right: 10px;
+      }
+  
+      .navbar a:hover {
+        background-color: #a80000;
+        border-radius: 4px;
+      }
+      .navbar-paragraph {
+        color: white;
+        font-size: 20px;
+        font-weight: bold;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="navbar">
+      <p class="navbar-paragraph">HEART DISEASE PREDICTION</p>
+      <div>
+        <a href="{% url 'homes' %}">Home</a>
+        <a href="{% url 'about' %}">About Us</a>
+        <a href="{% url 'research' %}">Research Work</a>
+        <a href="{% url 'feedback' %}">Feedback</a>
+      </div>
+    </div>
+    <form action="{% url 'result' %}" method="post">
+    {% csrf_token %}
+    <h2>Heart Disease Prediction</h2>
+
+    <!-- Continuous Variables -->
+    <label for="age">Age (in years)</label>
+    <input type="number" id="age" name="age" required>
+
+    <label for="trestbps">Resting Blood Pressure (mmHg)</label>
+    <input type="number" id="trestbps" name="trestbps" required>
+
+    <label for="chol">Serum Cholesterol (mg/dL)</label>
+    <input type="number" id="chol" name="chol" required>
+
+    <label for="thalach">Maximum Heart Rate Achieved</label>
+    <input type="number" id="thalach" name="thalach" required>
+
+    <!-- Dropdowns for Discrete Variables -->
+
+    <label for="gender">Gender</label>
+    <select id="gender" name="sex" required>
+        <option value="1">1 - Male</option>
+        <option value="0">0 - Female</option>
+    </select>
+
+    <label for="cp">Chest Pain Type</label>
+    <select id="cp" name="cp" required>
+        <option value="1">1 - Typical Angina</option>
+        <option value="2">2 - Atypical Angina</option>
+        <option value="3">3 - Non-Anginal Pain</option>
+        <option value="4">4 - Asymptomatic</option>
+    </select>
+
+    <label for="fbs">Fasting Blood Sugar > 120 mg/dL</label>
+    <select id="fbs" name="fbs" required>
+        <option value="1">1 - True</option>
+        <option value="0">0 - False</option>
+    </select>
+
+    <label for="restecg">Resting ECG Results</label>
+    <select id="restecg" name="restecg" required>
+        <option value="0">0 - Normal</option>
+        <option value="1">1 - ST-T Wave Abnormality</option>
+        <option value="2">2 - Probable Abnormality</option>
+    </select>
+
+    <label for="exang">Exercise Induced Angina</label>
+    <select id="exang" name="exang" required>
+        <option value="1">1 - Yes</option>
+        <option value="0">0 - No</option>
+    </select>
+
+    <label for="slope">Slope of Peak Exercise ST Segment</label>
+    <select id="slope" name="slope" required>
+        <option value="1">1 - Up Sloping</option>
+        <option value="2">2 - Flat</option>
+        <option value="3">3 - Down Sloping</option>
+    </select>
+
+    <label for="oldpeak">ST Segment Depression</label>
+    <select id="oldpeak" name="oldpeak" required>
+        <option value="0">0 - No Depression</option>
+        <option value="1">1 - Slight Depression</option>
+        <option value="2">2 - Moderate Depression</option>
+        <option value="3">3 - Severe Depression</option>
+        <option value="4">4 - Extremely Severe Depression</option>
+    </select>
+
+    <label for="thal">Thalassemia</label>
+    <select id="thal" name="thal" required>
+        <option value="3">3 - Normal</option>
+        <option value="6">6 - Fixed Defect</option>
+        <option value="7">7 - Reversible Defect</option>
+    </select>
+
+    <label for="ca">Number of Major Coronary Arteries Blocked</label>
+    <select id="ca" name="ca" required>
+        <option value="0">0 - No Blockage</option>
+        <option value="1">1 - One Blocked</option>
+        <option value="2">2 - Two Blocked</option>
+        <option value="3">3 - Three or More Blocked</option>
+    </select>
+
+    <br><br>
+    <input type="submit" value="Predict Risk">
+</form>
+
+  </body>
+</html>
+
