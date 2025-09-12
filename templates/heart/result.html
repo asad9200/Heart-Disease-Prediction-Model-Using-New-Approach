@@ -131,18 +131,13 @@
   </div>
 
   <div class="result-container">
-    <h1>Result</h1>
+    <h1>Heart Disease Prediction Result</h1>
 
-    <div class="result-text {% if ans == 0 %}danger{% else %}safe{% endif %}">
-      {% if ans == 0 %}
-        Patient have heart disease.
-      {% elif ans == 1 %}
-        Patient does not have heart disease.
+      {% if prediction == 1 %}
+          <p style="color: red; font-weight: bold; font-size: 30px">The patient has Heart Disease.</p>
       {% else %}
-        Invalid result.
+          <p style="color: green; font-weight: bold;">The patient does NOT have Heart Disease.</p>
       {% endif %}
-    </div>
-
     <div class="legend">
       
     </div>
@@ -150,9 +145,11 @@
 
   <!-- Footer -->
   <div class="footer">
-    <p>&copy; 2025 Heart Disease Prediction. All rights reserved.</p>
+    <p>&copy; 2025 Heart Disease Prediction. All rights reserved. (ASAD & AFTAB)</p>
     <p>For more information, visit <a href="{% url 'about' %}">Contact Us</p>
   </div>
 
 </body>
 </html>
+
+

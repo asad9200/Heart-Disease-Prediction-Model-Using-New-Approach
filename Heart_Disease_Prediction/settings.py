@@ -129,3 +129,9 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 STATICFILES_DIRS = [
     BASE_DIR / "static",
 ]
+import os
+import joblib
+from django.conf import settings
+
+MODEL_PATH = os.path.join(settings.BASE_DIR, "heartapp", "Model", "heart_rotf_model.joblib")
+model = joblib.load(MODEL_PATH)
