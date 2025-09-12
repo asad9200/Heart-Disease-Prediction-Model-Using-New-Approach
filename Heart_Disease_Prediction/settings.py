@@ -50,6 +50,7 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
+    
 ]
 
 ROOT_URLCONF = 'Heart_Disease_Prediction.urls'
@@ -135,3 +136,18 @@ from django.conf import settings
 
 MODEL_PATH = os.path.join(settings.BASE_DIR, "heartapp", "Model", "heart_rotf_model.joblib")
 model = joblib.load(MODEL_PATH)
+
+
+import os
+import dj_database_url
+
+DEBUG = False
+
+ALLOWED_HOSTS = ["*"]
+
+# Static files
+STATIC_URL = '/static/'
+STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
+
+# Whitenoise middleware
+MIDDLEWARE.insert(1, "whitenoise.middleware.WhiteNoiseMiddleware")
